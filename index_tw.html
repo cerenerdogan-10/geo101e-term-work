@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Ceren Erdoğan | GEO 101E Term Work</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/w3.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inconsolata">
+  <style>
+    body, html {
+      height: 100%;
+      font-family: "Inconsolata", sans-serif;
+    }
+
+    .bgimg {
+      background-position: center;
+      background-size: cover;
+      background-image: url("img/cover.jpg");
+      min-height: 75%;
+      background-color: #2f2f2f;
+    }
+
+    .app-tab {
+      display: none;
+    }
+
+    .hero-title {
+      font-size: 72px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-title {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="w3-top">
+  <div class="w3-row w3-padding w3-black">
+    <div class="w3-col s3">
+      <a href="#home" class="w3-button w3-block w3-black">HOME</a>
+    </div>
+    <div class="w3-col s3">
+      <a href="#about" class="w3-button w3-block w3-black">ABOUT</a>
+    </div>
+    <div class="w3-col s3">
+      <a href="#apps" class="w3-button w3-block w3-black">APPS</a>
+    </div>
+    <div class="w3-col s3">
+      <a href="#contact" class="w3-button w3-block w3-black">CONTACT</a>
+    </div>
+  </div>
+</div>
+
+<header class="bgimg w3-display-container" id="home">
+  <div class="w3-display-bottomleft w3-center w3-padding-large w3-hide-small">
+    <span class="w3-tag">ITU Geomatics Engineering</span>
+  </div>
+  <div class="w3-display-middle w3-center">
+    <span class="w3-text-white hero-title">Ceren<br>Erdoğan</span>
+  </div>
+  <div class="w3-display-bottomright w3-center w3-padding-large">
+    <span class="w3-tag">GEO 101E Term Work</span>
+  </div>
+</header>
+
+<div class="w3-sand w3-large">
+
+  <div class="w3-container" id="about">
+    <div class="w3-content" style="max-width:700px">
+      <h5 class="w3-center w3-padding-64"><span class="w3-tag w3-wide">ABOUT ME</span></h5>
+      <p>Hello! I am Ceren Erdoğan, a first-year undergraduate student in the Department of Geomatics Engineering at Istanbul Technical University. This web page was created as part of the GEO 101E Introduction to Information Technologies term project.</p>
+      <p><strong>University:</strong> Istanbul Technical University</p>
+      <p><strong>Department:</strong> Geomatics Engineering</p>
+      <p><strong>Student ID:</strong> 010250535</p>
+    </div>
+  </div>
+
+  <div class="w3-container" id="apps">
+    <div class="w3-content" style="max-width:700px">
+
+      <h5 class="w3-center w3-padding-48"><span class="w3-tag w3-wide">GEOMATICS APPLICATIONS</span></h5>
+      <p class="w3-center w3-small">All angles are calculated in <strong>Grad (400g)</strong>. Coordinate axes follow surveying convention (<strong>X: North, Y: East</strong>).</p>
+
+      <div class="w3-row w3-center w3-card w3-padding w3-white">
+        <a href="javascript:void(0)" onclick="openApp(event, 'Fundamental');" id="defaultTab">
+          <div class="w3-col s6 tablink w3-padding-small w3-dark-grey">Fundamental Calc.</div>
+        </a>
+        <a href="javascript:void(0)" onclick="openApp(event, 'Transformation');">
+          <div class="w3-col s6 tablink w3-padding-small">Coord. Transform</div>
+        </a>
+      </div>
+
+      <div id="Fundamental" class="w3-container app-tab w3-padding-32 w3-card w3-white" style="display:block;">
+
+        <h4><strong>1st Fundamental Problem</strong></h4>
+        <p class="w3-text-grey w3-medium">Calculates coordinates of Point B (X<sub>B</sub>, Y<sub>B</sub>) from Point A, horizontal distance S<sub>AB</sub>, and azimuth t<sub>AB</sub> (grad).</p>
+
+        <div class="w3-row-padding" style="margin:0 -16px">
+          <div class="w3-half w3-margin-bottom">
+            <label>X<sub>A</sub> (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="xA1" placeholder="e.g. 1000.00">
+          </div>
+          <div class="w3-half w3-margin-bottom">
+            <label>Y<sub>A</sub> (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="yA1" placeholder="e.g. 2000.00">
+          </div>
+        </div>
+
+        <div class="w3-row-padding" style="margin:0 -16px">
+          <div class="w3-half w3-margin-bottom">
+            <label>Distance S<sub>AB</sub> (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="sAB1" placeholder="e.g. 150.50">
+          </div>
+          <div class="w3-half w3-margin-bottom">
+            <label>Azimuth t<sub>AB</sub> (grad)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="tAB1" placeholder="e.g. 125.4000">
+          </div>
+        </div>
+
+        <button class="w3-button w3-black w3-margin-top" type="button" onclick="calcFirstProblem()">Calculate Point B</button>
+        <div id="res1" class="w3-panel w3-light-grey w3-leftbar w3-padding result-box"></div>
+
+        <hr style="border-top: 1px solid #ccc; margin: 36px 0;">
+
+        <h4><strong>2nd Fundamental Problem</strong></h4>
+        <p class="w3-text-grey w3-medium">Calculates horizontal distance S<sub>AB</sub> and azimuth t<sub>AB</sub> (grad) from known coordinates of Point A and Point B.</p>
+
+        <div class="w3-row-padding" style="margin:0 -16px">
+          <div class="w3-half w3-margin-bottom">
+            <label>X<sub>A</sub> (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="xA2" placeholder="e.g. 1000.00">
+          </div>
+          <div class="w3-half w3-margin-bottom">
+            <label>Y<sub>A</sub> (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="yA2" placeholder="e.g. 2000.00">
+          </div>
+        </div>
+
+        <div class="w3-row-padding" style="margin:0 -16px">
+          <div class="w3-half w3-margin-bottom">
+            <label>X<sub>B</sub> (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="xB2" placeholder="e.g. 1120.50">
+          </div>
+          <div class="w3-half w3-margin-bottom">
+            <label>Y<sub>B</sub> (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="yB2" placeholder="e.g. 2085.30">
+          </div>
+        </div>
+
+        <button class="w3-button w3-black w3-margin-top" type="button" onclick="calcSecondProblem()">Calculate S<sub>AB</sub> & t<sub>AB</sub></button>
+        <div id="res2" class="w3-panel w3-light-grey w3-leftbar w3-padding result-box"></div>
+
+      </div>
+
+      <div id="Transformation" class="w3-container app-tab w3-padding-32 w3-card w3-white">
+        <h4><strong>2D Coordinate Transformation (2 Common Points)</strong></h4>
+        <p class="w3-text-grey w3-medium">Enter 2 common points in both Local (x, y) and Target (X, Y) systems, then enter a new local point P to transform its coordinates.</p>
+
+        <h5><strong>Common Point 1</strong></h5>
+        <div class="w3-row-padding" style="margin:0 -16px">
+          <div class="w3-half w3-margin-bottom">
+            <label>Local x<sub>1</sub></label>
+            <input class="w3-input w3-border" type="number" step="any" id="lx1" placeholder="e.g. 0">
+          </div>
+          <div class="w3-half w3-margin-bottom">
+            <label>Local y<sub>1</sub></label>
+            <input class="w3-input w3-border" type="number" step="any" id="ly1" placeholder="e.g. 0">
+          </div>
+          <div class="w3-half w3-margin-bottom">
+            <label>Target X<sub>1</sub></label>
+            <input class="w3-input w3-border" type="number" step="any" id="tx1" placeholder="e.g. 5000.00">
+          </div>
+          <div class="w3-half w3-margin-bottom">
+            <label>Target Y<sub>1</sub></label>
+            <input class="w3-input w3-border" type="number" step="any" id="ty1" placeholder="e.g. 3000.00">
+          </div>
+        </div>
+
+        <h5><strong>Common Point 2</strong></h5>
+        <div class="w3-row-padding" style="margin:0 -16px">
+          <div class="w3-half w3-margin-bottom">
+            <label>Local x<sub>2</sub></label>
+            <input class="w3-input w3-border" type="number" step="any" id="lx2" placeholder="e.g. 100">
+          </div>
+          <div class="w3-half w3-margin-bottom">
+            <label>Local y<sub>2</sub></label>
+            <input class="w3-input w3-border" type="number" step="any" id="ly2" placeholder="e.g. 0">
+          </div>
+          <div class="w3-half w3-margin-bottom">
+            <label>Target X<sub>2</sub></label>
+            <input class="w3-input w3-border" type="number" step="any" id="tx2" placeholder="e.g. 5000.00">
+          </div>
+          <div class="w3-half w3-margin-bottom">
+            <label>Target Y<sub>2</sub></label>
+            <input class="w3-input w3-border" type="number" step="any" id="ty2" placeholder="e.g. 3100.00">
+          </div>
+        </div>
+
+        <h5><strong>New Point to Transform (P)</strong></h5>
+        <div class="w3-row-padding" style="margin:0 -16px">
+          <div class="w3-half w3-margin-bottom">
+            <label>Local x<sub>P</sub></label>
+            <input class="w3-input w3-border" type="number" step="any" id="lxp" placeholder="e.g. 50">
+          </div>
+          <div class="w3-half w3-margin-bottom">
+            <label>Local y<sub>P</sub></label>
+            <input class="w3-input w3-border" type="number" step="any" id="lyp" placeholder="e.g. 25">
+          </div>
+        </div>
+
+        <button class="w3-button w3-black w3-margin-top" type="button" onclick="calcCoordTransform()">Transform Point P</button>
+        <div id="resTransform" class="w3-panel w3-light-grey w3-leftbar w3-padding result-box"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="w3-container" id="contact" style="padding-bottom:48px;">
+    <div class="w3-content" style="max-width:700px">
+      <h5 class="w3-center w3-padding-48"><span class="w3-tag w3-wide">CONTACT</span></h5>
+      <p>You can reach me for questions about this project or Geomatics Engineering topics using the details below:</p>
+      <div class="w3-panel w3-white w3-card w3-padding-16">
+        <p><strong>Email:</strong> erdoganc25@itu.edu.tr</p>
+        <p><strong>Linkedin:</strong> linkedin.com/in/cerenerdogan-</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="w3-center w3-light-grey w3-padding-32 w3-medium">
+  <p>Ceren Erdoğan — GEO 101E Term Work</p>
+</footer>
+
+<script src="js/geomatics.js"></script>
+
+</body>
+</html>
